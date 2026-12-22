@@ -1,28 +1,38 @@
 # CampusKit
 
-A local-first workspace for college students: organize deadlines, weekly classes and study sessions without an account.
+A lightweight, open-source student workspace for colleges with limited connectivity and students who prefer to keep their academic records on their own devices.
 
-**[Open CampusKit](https://varshith18-01.github.io/CampusKit/)**
+[Use CampusKit](https://varshith18-01.github.io/CampusKit/) · [Report a bug or suggest a feature](https://github.com/Varshith18-01/CampusKit/issues/new/choose) · [Changelog](CHANGELOG.md)
 
-## Features
-- Dashboard with open tasks, upcoming exams and completed focus minutes
-- Planner with categories, due dates and completion tracking
-- Weekly timetable
-- Weighted GPA and attendance forecasting
-- Focus timer with pause and resume
-- Light/dark themes and JSON backup/restore
+## What you can do
+
+- Calculate credit-weighted GPA on a 10-point scale.
+- Track attendance by subject, log present/absent classes and forecast recovery or safe absences.
+- Organize deadlines, exams and placement preparation in one planner.
+- Create a weekly timetable; overlapping classes are rejected.
+- Use a study focus timer, light/dark theme and JSON backup/restore.
+- Open the application offline after the first successful load and cache setup.
 
 ## Run locally
-Clone the repository and serve it with `python -m http.server 8000`, then visit `http://localhost:8000`. No build step or dependencies.
 
-## Architecture
-`index.html` provides semantic page structure, `style.css` handles responsive layout and themes, and `app.js` manages navigation, calculations and local storage.
+Clone this repository and run `python -m http.server 8000`. Open `http://localhost:8000`. No build step, runtime dependencies or server database.
+
+## Testing and maintenance
+
+Run `node --test tests/core.test.js` using Node 22 or later. These twelve checks cover weighted GPA, invalid inputs, attendance forecasting, timetable overlaps and local dates. Run syntax checks with `node --check app.js` and `node --check sw.js`.
+
+An optional browser smoke test is available in `tests/browser-smoke.cjs`. With the local server running, install Playwright locally (`npm install --no-save playwright` and `npx playwright install chromium`) and run `node tests/browser-smoke.cjs`. This covers key workflows, offline access and narrow-screen layout. Browser results should be verified before a release.
 
 ## Privacy and limitations
-Data stays in browser local storage; there is no account, server, analytics or synchronization. Export backups before clearing browser data. The focus timer does not survive page reloads. GPA uses a 10-point scale; check your university rules. This is an early release, not a university service. Adoption has not been independently measured.
+
+Planner data, attendance and preferences stay in browser storage. No account, backend, analytics or synchronization. The browser cache keeps the static app shell, not third-party content. Export backups before clearing storage. A running focus timer does not survive reloads. GPA calculations use a 10-point scale; check your institution's rules.
+
+CampusKit is an early independent project, not a university service. Adoption has not been independently measured. Feedback from students and educators is welcome.
 
 ## Contributing
-Report reproducible bugs or suggest improvements in GitHub Issues. See CONTRIBUTING.md. Browser and mobile testing contributions are welcome.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Please report bugs with reproducible steps and synthetic test data. The codebase is deliberately small so students learning JavaScript can contribute.
 
 ## License
-MIT.
+
+[MIT](LICENSE).
