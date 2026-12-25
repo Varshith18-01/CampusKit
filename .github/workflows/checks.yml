@@ -16,7 +16,8 @@ jobs:
       - run: node --check sw.js
       - run: node --test tests/core.test.js
   browser:
-    runs-on: ubuntu-latest
+    # The pinned Playwright build supports this image for Chromium Headless Shell.
+    runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
