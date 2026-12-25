@@ -1,11 +1,94 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A private, open-source workspace for college students."><title>CampusKit — Student workspace</title><link rel="stylesheet" href="style.css"></head><body>
-<aside><a class="brand" href="#overview">campus<span>kit.</span></a><small>STUDENT WORKSPACE</small><nav id="nav"><a href="#overview">Overview</a><a href="#planner">Planner</a><a href="#timetable">Timetable</a><a href="#grades">Grades & attendance</a><a href="#focus">Focus room</a><a href="#settings">Settings</a></nav><footer><a href="https://github.com/Varshith18-01/CampusKit">Open source ↗</a><small>Local-first · v0.3</small></footer></aside>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Plan attendance, calculate credit-weighted GPA and organize classes and deadlines offline. CampusKit saves your records on your device."><title>CampusKit — Student workspace</title><link rel="stylesheet" href="style.css"></head><body>
+<aside><a class="brand" href="#overview">campus<span>kit.</span></a><small>STUDENT WORKSPACE</small><nav id="nav" aria-label="Workspace"><a href="#overview">Overview</a><a href="#planner">Planner</a><a href="#timetable">Timetable</a><a href="#grades">Grades & attendance</a><a href="#focus">Focus room</a><a href="#settings">Settings</a></nav><footer><a href="https://github.com/Varshith18-01/CampusKit">Open source ↗</a><small>Local-first · v0.4</small></footer></aside>
 <main><header><span id="today"></span><button id="theme" class="secondary">Toggle theme</button></header>
-<section id="overview" class="page"><h1>Semester overview</h1><p class="muted">Classes, deadlines and study progress.</p><div class="stats"><article><small>Due exams</small><strong id="examCount">0</strong></article><article><small>Open tasks</small><strong id="taskCount">0</strong></article><article><small>Focus minutes</small><strong id="focusCount">0</strong></article></div><div class="panel"><h2>Coming up</h2><div id="upcoming"></div><a href="#planner">Open planner →</a></div></section>
+<p id="saveWarning" class="warning" role="alert" hidden></p>
+<section id="overview" class="page">
+  <h1>Semester overview</h1>
+  <p class="muted">Classes, deadlines and study progress.</p>
+  <div class="stats">
+    <article><small>Due exams</small><strong id="examCount">0</strong></article>
+    <article><small>Open tasks</small><strong id="taskCount">0</strong></article>
+    <article><small>Focus minutes</small><strong id="focusCount">0</strong></article>
+  </div>
+  <div class="panel preview" id="preview">
+    <div>
+      <div class="section-heading"><h2>Attendance planner</h2><span class="example">Example</span></div>
+      <p class="muted">Try your own counts. The preview doesn’t save them.</p>
+      <form id="previewForm">
+        <div class="counts">
+          <label>Attended<input name="att" type="number" inputmode="numeric" min="0" max="1000000" value="18" required></label>
+          <label>Classes held<input name="total" type="number" inputmode="numeric" min="0" max="1000000" value="25" required></label>
+          <label>Classes left<input name="remaining" type="number" inputmode="numeric" min="0" max="1000000" value="7" required></label>
+          <label>Target %<input name="target" type="number" inputmode="numeric" min="1" max="99" value="75" required></label>
+        </div>
+        <button>Track a subject →</button>
+      </form>
+    </div>
+    <div class="projection" id="projection" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <div class="panel" id="attendancePanel" hidden>
+    <div class="section-heading">
+      <h2>Attendance</h2>
+      <a href="#grades">Manage subjects →</a>
+    </div>
+    <div id="attendanceList"></div>
+  </div>
+  <div class="panel">
+    <div class="section-heading"><h2>Coming up</h2><a href="#planner">Open planner →</a></div>
+    <div id="upcoming"></div>
+  </div>
+</section>
 <section id="planner" class="page" hidden><h1>Planner</h1><p class="muted">Manage exams, assignments and placement preparation.</p><div class="panel"><form id="itemForm"><label>Title<input name="title" required maxlength="120" placeholder="Database systems revision"></label><div class="fields"><label>Category<select name="kind"><option>Assignment</option><option>Exam</option><option>Placement</option><option>Personal</option></select></label><label>Due date (optional)<input name="date" type="date"></label></div><button>Add to planner</button></form></div><div class="panel"><div class="fields"><h2>Your tasks</h2><select id="filter" aria-label="Filter tasks"><option>All</option><option>Open</option><option>Completed</option></select></div><div id="items"></div></div></section>
 <section id="timetable" class="page" hidden><h1>Timetable</h1><p class="muted">Build your weekly class schedule.</p><div class="panel"><form id="classForm"><label>Subject<input name="title" required maxlength="100"></label><div class="fields"><label>Day<select name="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></label><label>Start<input name="time" type="time" required></label><label>End<input name="end" type="time" required></label></div><label>Room (optional)<input name="room" maxlength="80"></label><button>Add class</button></form></div><div id="week"></div></section>
-<section id="grades" class="page" hidden><h1>Grades & attendance</h1><div class="panel"><h2>Weighted GPA</h2><p class="muted">Use course grade points or semester GPAs on a 10-point scale.</p><form id="gradeForm"><div class="fields"><label>Grade points<input name="points" required placeholder="9,8,10"></label><label>Credits<input name="credits" required placeholder="3,4,2"></label></div><button>Calculate GPA</button><output id="gout" aria-live="polite"></output></form></div><div class="panel"><h2>Attendance forecast</h2><form id="attForm"><div class="fields"><label>Attended<input name="att" type="number" min="0" required></label><label>Total classes<input name="total" type="number" min="1" required></label><label>Target %<input name="target" type="number" min="1" max="99" value="75" required></label></div><button>Calculate</button><output id="aout" aria-live="polite"></output></form></div><div class="panel"><h2>Subject attendance</h2><p class="muted">Add a subject and record each class as present or absent.</p><form id="subjectForm"><label>Subject<input name="title" required maxlength="100" placeholder="Data structures"></label><div class="fields"><label>Attended<input name="att" type="number" min="0" max="1000000" value="0" required></label><label>Total<input name="total" type="number" min="0" max="1000000" value="0" required></label><label>Target %<input name="target" type="number" min="1" max="99" value="75" required></label></div><button>Add subject</button><p id="subjectStatus" role="status"></p></form><div id="subjects"></div></div></section>
+<section id="grades" class="page" hidden>
+  <h1>Grades &amp; attendance</h1>
+  <div class="panel">
+    <h2>Subject attendance</h2>
+    <p class="muted" id="planHint">Enter classes left for a semester goal. Leave it blank for a rolling forecast.</p>
+    <form id="subjectForm">
+      <label>Subject<input name="title" required maxlength="100" placeholder="Data structures"></label>
+      <div class="counts">
+        <label>Attended<input name="att" type="number" inputmode="numeric" min="0" max="1000000" value="0" required></label>
+        <label>Classes held<input name="total" type="number" inputmode="numeric" min="0" max="1000000" value="0" required></label>
+        <label>Classes left<input name="remaining" type="number" inputmode="numeric" min="0" max="1000000" placeholder="Optional" aria-describedby="planHint"></label>
+        <label>Target %<input name="target" type="number" inputmode="numeric" min="1" max="99" value="75" required></label>
+      </div>
+      <div class="fields">
+        <button id="submitSubject">Add subject</button>
+        <button type="button" id="cancelEdit" class="secondary" hidden>Cancel edit</button>
+      </div>
+    </form>
+    <p id="subjectStatus" role="status" aria-atomic="true"></p>
+    <div id="subjects"></div>
+  </div>
+  <div class="panel">
+    <h2>Attendance forecast</h2>
+    <p class="muted">Test a scenario without changing your subjects.</p>
+    <form id="attForm">
+      <div class="counts">
+        <label>Attended<input name="att" type="number" inputmode="numeric" min="0" max="1000000" required></label>
+        <label>Classes held<input name="total" type="number" inputmode="numeric" min="0" max="1000000" required></label>
+        <label>Classes left<input name="remaining" type="number" inputmode="numeric" min="0" max="1000000" placeholder="Optional" aria-describedby="planHint"></label>
+        <label>Target %<input name="target" type="number" inputmode="numeric" min="1" max="99" value="75" required></label>
+      </div>
+      <button>Calculate</button>
+      <output id="aout" aria-live="polite"></output>
+    </form>
+  </div>
+  <div class="panel">
+    <h2>Weighted GPA</h2>
+    <p class="muted">Enter course grade points or semester GPAs on a 10-point scale. List their credits in the same order.</p>
+    <form id="gradeForm">
+      <div class="fields">
+        <label>Grade points<input name="points" required placeholder="9,8,10"></label>
+        <label>Credits<input name="credits" required placeholder="3,4,2"></label>
+      </div>
+      <button>Calculate GPA</button>
+      <output id="gout" aria-live="polite"></output>
+    </form>
+  </div>
+</section>
 <section id="focus" class="page" hidden><h1>Focus room</h1><p class="muted">A simple timer for distraction-free study.</p><div class="panel timer"><label>Session length (minutes)<input id="duration" type="number" min="1" max="120" value="25"></label><div id="clock" role="timer">25:00</div><button id="start">Start session</button> <button id="reset" class="secondary">Reset</button><p id="timerStatus" role="status"></p></div></section>
-<section id="settings" class="page" hidden><h1>Settings</h1><div class="panel"><h2>Your data belongs to you</h2><p>CampusKit stores your planner and timetable in this browser. No accounts, analytics or cloud synchronization. Export a backup before clearing browser data.</p><button id="export">Export JSON backup</button><label>Restore backup<input id="import" type="file" accept=".json,application/json"></label><p id="storageStatus" role="status"></p><p id="offlineStatus" role="status">Offline support requires HTTPS and a compatible browser.</p><a href="https://github.com/Varshith18-01/CampusKit/issues/new/choose">Report a problem or request a feature</a></div></section>
+<section id="settings" class="page" hidden><h1>Settings</h1><div class="panel"><h2>Your data belongs to you</h2><p>CampusKit stores your planner, timetable, attendance and preferences in this browser. No accounts, analytics or cloud synchronization. Export a backup before clearing browser data.</p><button id="export">Export JSON backup</button><label>Restore backup<input id="import" type="file" accept=".json,application/json"></label><p id="storageStatus" role="status"></p><p id="offlineStatus" role="status">Offline support requires HTTPS and a compatible browser.</p><a href="https://github.com/Varshith18-01/CampusKit/issues/new/choose">Report a problem or request a feature</a></div></section>
 </main><script src="core.js" defer></script><script src="app.js" defer></script></body></html>
