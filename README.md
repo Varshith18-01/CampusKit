@@ -1,38 +1,58 @@
 # CampusKit
 
-A lightweight, open-source student workspace for colleges with limited connectivity and students who prefer to keep their academic records on their own devices.
+[![Checks](https://github.com/Varshith18-01/CampusKit/actions/workflows/checks.yml/badge.svg)](https://github.com/Varshith18-01/CampusKit/actions/workflows/checks.yml)
 
-[Use CampusKit](https://varshith18-01.github.io/CampusKit/) · [Report a bug or suggest a feature](https://github.com/Varshith18-01/CampusKit/issues/new/choose) · [Changelog](CHANGELOG.md)
+Plan attendance, track deadlines and calculate GPA in a small, offline-friendly student workspace. Your records stay in your browser. No account or installation required.
 
-## What you can do
+**[Open CampusKit](https://varshith18-01.github.io/CampusKit/)** · [Grades and attendance](https://varshith18-01.github.io/CampusKit/#grades) · [Report a bug or suggest a feature](https://github.com/Varshith18-01/CampusKit/issues/new/choose) · [Changelog](CHANGELOG.md)
 
-- Calculate credit-weighted GPA on a 10-point scale.
-- Track attendance by subject, log present/absent classes and forecast recovery or safe absences.
-- Organize deadlines, exams and placement preparation in one planner.
-- Create a weekly timetable; overlapping classes are rejected.
-- Use a study focus timer, light/dark theme and JSON backup/restore.
-- Open the application offline after the first successful load and cache setup.
+## Can I finish the semester with 75% attendance?
 
-## Run locally
+Suppose you have attended **18 of 25** classes. Your attendance is 72%. Attending the next three gets you to 75% for now. If seven classes remain, you need **six of those seven** to finish at 75%.
 
-Clone this repository and run `python -m http.server 8000`. Open `http://localhost:8000`. No build step, runtime dependencies or server database.
+| Classes left | Best possible result | What it takes to finish at 75% |
+| ---: | ---: | --- |
+| 7 | 25/32 (78.13%) | Attend at least 6 |
+| 3 | 21/28 (75%) | Attend all 3 |
+| 2 | 20/27 (74.07%) | The target is out of reach |
 
-## Testing and maintenance
+Try the editable example on **Overview** before adding your first subject. The preview does not save anything. Select **Track a subject**, enter a name and choose **Add subject** to keep the counts.
 
-Run `node --test tests/core.test.js` using Node 22 or later. These twelve checks cover weighted GPA, invalid inputs, attendance forecasting, timetable overlaps and local dates. Run syntax checks with `node --check app.js` and `node --check sw.js`.
+Under **Grades & attendance**, leave **Classes left** blank for a rolling forecast or enter a whole number for a semester plan. Zero means the schedule has ended. Both **Present** and **Absent** count one class and reduce the number left until it reaches zero. Use **Undo** for the latest mark per subject before reloading. Use **Edit** to correct older counts, change a target or adjust the number of scheduled classes.
 
-An optional browser smoke test is available in `tests/browser-smoke.cjs`. With the local server running, install Playwright locally (`npm install --no-save playwright` and `npx playwright install chromium`) and run `node tests/browser-smoke.cjs`. This covers key workflows, offline access and narrow-screen layout. Browser results should be verified before a release.
+Every class counts equally. The planner rounds required classes up and uses exact counts to check the target. Verify your college's rules for labs, exemptions, rounding and attendance checkpoints.
 
-## Privacy and limitations
+## Other tools
 
-Planner data, attendance and preferences stay in browser storage. No account, backend, analytics or synchronization. The browser cache keeps the static app shell, not third-party content. Export backups before clearing storage. A running focus timer does not survive reloads. GPA calculations use a 10-point scale; check your institution's rules.
+- Calculate a credit-weighted GPA using course points or semester GPAs on a 10-point scale.
+- Organize assignments, exams, placement preparation and personal tasks.
+- Build a weekly timetable that checks for overlapping classes.
+- Start, pause or reset the study timer and track completed minutes.
+- Choose a light or dark theme and export or restore a JSON backup.
 
-CampusKit is an early independent project, not a university service. Adoption has not been independently measured. Feedback from students and educators is welcome.
+## Privacy and offline use
 
-## Contributing
+Wait for **Offline cache ready** in Settings while connected. Reopen the same site in the same browser profile to use it offline. No analytics, backend database or cross-device sync. A running timer and undo history end on reload.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Please report bugs with reproducible steps and synthetic test data. The codebase is deliberately small so students learning JavaScript can contribute.
+Use **Settings → Export JSON backup** before clearing browser storage or moving devices. Backups are plain text and can contain private academic details. Keep them private. Restoring a backup replaces your current records after confirmation. Existing backups without a semester plan still work.
+
+CampusKit is an independent project. Student adoption has not been measured. If you try it, [share feedback](https://github.com/Varshith18-01/CampusKit/issues/new/choose) on a specific task using made-up numbers.
+
+## Run and test locally
+
+Use Python 3 to serve the repository and Node.js 22 or newer to run the tests. The app has no build step or runtime dependencies.
+
+```sh
+git clone https://github.com/Varshith18-01/CampusKit.git
+cd CampusKit
+node --test tests/core.test.js
+node --check app.js
+node --check sw.js
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the local workspace](http://127.0.0.1:8000/). See [Contributing](CONTRIBUTING.md) for browser tests, the code map and a first contribution. See [Security](SECURITY.md) to report a concern privately.
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE)
