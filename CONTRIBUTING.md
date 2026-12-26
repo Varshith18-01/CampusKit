@@ -31,6 +31,17 @@ node tests/browser-smoke.cjs
 
 Set `CHROMIUM_PATH` to use an existing compatible browser or `BASE_URL` to test a different local server. The default is `http://127.0.0.1:8000`. Run the tests with synthetic records. Check the changed flow using a keyboard and a narrow screen as well.
 
+## Manual regression checklist
+
+Use a fresh browser profile and invented records. Export a backup before testing with any existing records.
+
+- Attendance: enter 18 attended of 25, target 75%, and 7 classes left. Confirm that six more attendances are required. Mark Present, then Undo; confirm all counts and the forecast return to their original values.
+- Backup: export synthetic records, change one record, then restore the export and confirm the original values return. Cancel a second restore and verify nothing changes.
+- Offline: wait for the offline cache to be ready, disconnect, reload the same URL and verify that saved records remain accessible. Reconnect afterward.
+- Mobile and keyboard: at a 360px viewport, check that forms and controls remain usable; navigate with Tab and verify visible focus.
+
+Record the browser version, commit SHA and pass/fail result for each check in the pull request. Do not report a check as passed unless it was actually performed.
+
 ## Pull requests
 
 Keep each change focused. Explain the student problem, steps to reproduce it and checks you ran. Mention any checks you could not run. Include a screenshot with synthetic data for a visible change when useful. Be respectful and constructive in reviews.
